@@ -78,9 +78,9 @@ party_data is missing or there is no statutory government in office."><meta prop
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1933-05-02"</span>, <span class="st">"1936-06-03"</span><span class="op">)</span><span class="op">)</span>, party_data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LR"</span>, <span class="st">"ERC"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">parl_add_government</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         data party_data           govern es_govern</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1933-05-02         LR 1933-01 Macià II     FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1936-06-03        ERC 1936-05 Companys      TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         data party_data              govern es_govern</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1933-05-02         LR 1933-01 Pi i Sunyer     FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1936-06-03        ERC    1936-05 Companys      TRUE</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
