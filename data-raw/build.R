@@ -54,6 +54,10 @@ for (nm in c("governments", "offices")) {
 ref$party_changes$data_inici <- as.Date(ref$party_changes$data_inici)
 stopifnot(
   nrow(ref$ministers) == 124L,
+  nrow(ref$offices) == 57L,
+  nrow(ref$review_cases) == 36L,
+  all(c("cap_govern", "titol_cap", "font_cap") %in% names(ref$governments)),
+  !anyDuplicated(ref$governments$govern),
   all(ref$ministers$govern %in% ref$governments$govern),
   "variants_capcalera" %in% names(ref$offices),
   !"consellers_per_partit" %in% names(ref$governments)

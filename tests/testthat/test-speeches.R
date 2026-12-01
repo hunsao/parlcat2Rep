@@ -49,6 +49,7 @@ test_that("government side is derived from governs.csv", {
   g <- parl_government_on("1934-01-05")
   expect_equal(g$parties[[1]], c("ERC", "PNRE", "ACR", "USC"))
   expect_equal(nrow(parl_government_on("1932-12-01")), 0)
+  expect_equal(parl_government_on("1937-08-18")$govern, "1937-06 Companys")
 
   gov <- parl_speeches(side = "government", text = FALSE)
   opp <- parl_speeches(side = "opposition", text = FALSE)
@@ -68,6 +69,13 @@ test_that("reference tables follow the new DADES schema", {
   expect_true("variants_capcalera" %in% names(parl_offices()))
   expect_false(any(grepl(" ", parl_parties()$anys_amb_diputats)))
   expect_false(any(grepl(";", parl_parties_by_year()$governs)))
+  g <- parl_governments()
+  expect_true(all(c("cap_govern", "titol_cap", "font_cap") %in% names(g)))
+  expect_false(anyDuplicated(g$govern) > 0)
+  yr <- unlist(strsplit(stats::na.omit(parl_parties_by_year()$governs), "|", fixed = TRUE))
+  expect_true(all(yr %in% g$govern))
+  expect_equal(nrow(parl_offices()), 57L)
+  expect_equal(nrow(parl_review_cases()), 36L)
 })
 
 test_that("office accepts harmonised labels and heading variants", {

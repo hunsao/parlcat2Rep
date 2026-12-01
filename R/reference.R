@@ -10,7 +10,9 @@
 #' - `parl_parties_by_year()`: MPs and government status per year and party
 #'   (`partits_per_any.csv`).
 #' - `parl_governments()`: governments of the Generalitat and their parties
-#'   (`governs.csv`).
+#'   (`governs.csv`). Each government is named after its head (`cap_govern`,
+#'   with the title in `titol_cap`); `president` is the President of the
+#'   Generalitat.
 #' - `parl_ministers()`: the ministers (*consellers*) of each government, one
 #'   row per minister and government (`governs_consellers.csv`). `nom_sencer`
 #'   is filled only for people who appear in the corpus.

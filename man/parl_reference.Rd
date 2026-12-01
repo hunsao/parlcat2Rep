@@ -50,7 +50,9 @@ codebook.
 \item \code{parl_parties_by_year()}: MPs and government status per year and party
 (\code{partits_per_any.csv}).
 \item \code{parl_governments()}: governments of the Generalitat and their parties
-(\code{governs.csv}).
+(\code{governs.csv}). Each government is named after its head (\code{cap_govern},
+with the title in \code{titol_cap}); \code{president} is the President of the
+Generalitat.
 \item \code{parl_ministers()}: the ministers (\emph{consellers}) of each government, one
 row per minister and government (\code{governs_consellers.csv}). \code{nom_sencer}
 is filled only for people who appear in the corpus.
