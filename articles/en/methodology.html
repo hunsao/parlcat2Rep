@@ -91,11 +91,14 @@
 <li>
 <strong>Text.</strong> The 260 PDF files of the <em>Diari de
 Sessions</em> (5,868 pages) were transcribed with a vision-language OCR
-model (OvisOCR2) and known errors were cleaned.</li>
+model (OvisOCR2). The text was then corrected automatically, with 48,341
+corrections.</li>
 <li>
 <strong>Speeches.</strong> Each speaker heading opens a new speech.
 Headings may carry a name (“El Sr. LLUHÍ:”), an office (“El
-Sr. CONSELLER DE CULTURA:”) or be anonymous (“Un Sr. DIPUTAT:”).</li>
+Sr. CONSELLER DE CULTURA:”) or be anonymous (“Un Sr. DIPUTAT:”).
+Documents read or printed during the session are separate rows, and the
+annexes of the <em>Diari</em> are not included.</li>
 <li>
 <strong>Speaker.</strong> Rules applied in order: anonymous headings
 get no person; “El Sr. PRESIDENT:” is whoever chaired the session at
@@ -140,16 +143,20 @@ are mostly procedure. They are a large share of the corpus:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/parl_speeches.html">parl_speeches</a></span><span class="op">(</span>text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">resolucio</span> <span class="op">==</span> <span class="st">"presidencia_sessio"</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 27.8</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 27.9</span></span></code></pre></div>
 <p>Use <code>include_chair = FALSE</code> for analyses of what people
 say.</p>
-<p><strong>Readings by the secretary and anonymous headings.</strong>
-They are excluded by default (<code>spoken_only = TRUE</code>). Readings
-are documents read aloud, not speeches of the secretary; anonymous
-headings have no person.</p>
+<p><strong>Readings by the secretary, documents and anonymous
+headings.</strong> They are excluded by default
+(<code>spoken_only = TRUE</code>). Readings are documents read aloud,
+not speeches of the secretary; anonymous headings have no person. The
+864 documents (<code>resolucio == "document"</code>: decrees, reports,
+amendments, roll calls) were separated with automatic rules and a
+partial review, so some may remain inside a speech. A speech interrupted
+by a document is two rows.</p>
 <p><strong>Doubtful attributions.</strong>
-<code>assignacio_dubtosa</code> flags 304 speeches: 201 readings by the
-secretary, 102 anonymous speeches of “la Majoria” (a coalition led by
+<code>assignacio_dubtosa</code> flags 328 speeches: 201 readings by the
+secretary, 126 anonymous speeches of “la Majoria” (a coalition led by
 ERC, assigned to ERC) and one unresolved heading. Use
 <code>include_doubtful = FALSE</code> to leave them out.</p>
 <p><strong>Government and opposition.</strong> <code>es_govern</code> is
@@ -159,14 +166,16 @@ ERC, assigned to ERC) and one unresolved heading. Use
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">es_govern</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; FALSE  TRUE  &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 12527 19056   473</span></span></code></pre></div>
+<span><span class="co">#&gt; 12622 19480   506</span></span></code></pre></div>
 <p><strong>Uneven coverage.</strong> 1933 has far more speeches than any
 other year, and there are almost no sessions in 1937 and 1938. Use rates
 (<code><a href="../../reference/parl_trend.html">parl_trend()</a></code>) rather than raw counts when comparing
 periods.</p>
 <p><strong>OCR.</strong> The text comes from OCR. Searches ignore
 accents and case by default, but period spellings
-(e.g. <em>Tarradelles</em>) and residual OCR errors remain.</p>
+(e.g. <em>Tarradelles</em>) and residual OCR errors remain. Before
+quoting a passage, check it against the PDF of the <em>Diari</em>.
+Figures and tables have not been checked.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

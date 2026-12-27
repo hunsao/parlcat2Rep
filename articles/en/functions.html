@@ -236,7 +236,8 @@ with <code>data</code> and <code>party_data</code>.</td>
 </tr>
 <tr class="even">
 <td><code>spoken_only</code></td>
-<td>drop readings by the secretary and anonymous headings</td>
+<td>drop readings by the secretary, documents and anonymous
+headings</td>
 <td><code>TRUE</code></td>
 </tr>
 <tr class="odd">
@@ -260,20 +261,20 @@ with <code>data</code> and <code>party_data</code>.</td>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/parl_speeches.html">parl_speeches</a></span><span class="op">(</span>side <span class="op">=</span> <span class="st">"opposition"</span>, from <span class="op">=</span> <span class="st">"1936-03-01"</span>, to <span class="op">=</span> <span class="st">"1936-07-31"</span>,</span>
 <span>              include_chair <span class="op">=</span> <span class="cn">FALSE</span>, text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1,623 × 25</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1,655 × 25</span></span></span>
 <span><span class="co">#&gt;      any sessio      data       ordre pagina orador orador_cru carrec nom_sencer</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     2      4 ABADAL ABADAL     <span style="color: #BB0000;">NA</span>     Raimon d'…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     4      4 ABADAL ABADAL     <span style="color: #BB0000;">NA</span>     Raimon d'…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     5      4 ROMEVA ROMEVA     <span style="color: #BB0000;">NA</span>     Pau Romev…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     7      5 ROMEVA ROMEVA     <span style="color: #BB0000;">NA</span>     Pau Romev…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    14      6 ROMEVA ROMEVA     <span style="color: #BB0000;">NA</span>     Pau Romev…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    16      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    18      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    20      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    22      6 SIMO … SIMO-i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    23      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1,613 more rows</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     4      4 ABADAL ABADAL     <span style="color: #BB0000;">NA</span>     Raimon d'…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     6      4 ABADAL ABADAL     <span style="color: #BB0000;">NA</span>     Raimon d'…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     7      4 ROMEVA ROMEVA     <span style="color: #BB0000;">NA</span>     Pau Romev…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26     9      5 ROMEVA ROMEVA     <span style="color: #BB0000;">NA</span>     Pau Romev…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    17      6 ROMEVA ROMEVA     <span style="color: #BB0000;">NA</span>     Pau Romev…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    19      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    21      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    23      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    25      6 SIMO … SIMO-i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">1</span>936 DSPC_1936-… 1936-03-26    27      6 SIMO … SIMO i BO… <span style="color: #BB0000;">NA</span>     Jaume Sim…</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1,645 more rows</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 16 more variables: party &lt;chr&gt;, party_data &lt;chr&gt;, id_persona &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   es_diputat &lt;lgl&gt;, resolucio &lt;chr&gt;, assignacio_dubtosa &lt;lgl&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   es_carrec &lt;lgl&gt;, es_anonim &lt;lgl&gt;, acotacio &lt;chr&gt;, n_car &lt;int&gt;,</span></span></span>
@@ -341,7 +342,7 @@ codebook.</p>
 </tr>
 <tr class="odd">
 <td><code>assignacio_dubtosa</code></td>
-<td>Attribution with a known limitation (304 speeches).</td>
+<td>Attribution with a known limitation (328 speeches).</td>
 </tr>
 <tr class="even">
 <td>

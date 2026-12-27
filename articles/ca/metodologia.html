@@ -91,11 +91,14 @@
 <li>
 <strong>Text.</strong> Els 260 PDF del <em>Diari de Sessions</em>
 (5.868 pàgines) s’han passat per OCR amb un model de visió-llenguatge
-(OvisOCR2) i se n’han netejat els errors coneguts.</li>
+(OvisOCR2). Després el text s’ha corregit automàticament, amb 48.341
+correccions.</li>
 <li>
 <strong>Intervencions.</strong> Cada capçalera d’orador obre una
 intervenció nova. Hi ha capçaleres amb nom («El Sr. LLUHÍ:»), amb càrrec
-(«El Sr. CONSELLER DE CULTURA:») i anònimes («Un Sr. DIPUTAT:»).</li>
+(«El Sr. CONSELLER DE CULTURA:») i anònimes («Un Sr. DIPUTAT:»). Els
+documents llegits o impresos durant la sessió són files a part, i els
+annexos del <em>Diari</em> no hi són.</li>
 <li>
 <strong>Persona.</strong> Regles, en aquest ordre: les capçaleres
 anònimes no tenen persona; «El Sr. PRESIDENT:» és qui presidia la sessió
@@ -141,16 +144,20 @@ Sr. PRESIDENT» són sobretot de procediment, i pesen molt al corpus:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/parl_speeches.html">parl_speeches</a></span><span class="op">(</span>text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">resolucio</span> <span class="op">==</span> <span class="st">"presidencia_sessio"</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 27.8</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 27.9</span></span></code></pre></div>
 <p>Per analitzar què diu la gent, feu servir
 <code>include_chair = FALSE</code>.</p>
-<p><strong>Lectures del secretari i capçaleres anònimes.</strong> Queden
-fora per defecte (<code>spoken_only = TRUE</code>). Les lectures són
-documents llegits en veu alta, no discursos del secretari; les
-capçaleres anònimes no tenen persona.</p>
+<p><strong>Lectures del secretari, documents i capçaleres
+anònimes.</strong> Queden fora per defecte
+(<code>spoken_only = TRUE</code>). Les lectures són documents llegits en
+veu alta, no discursos del secretari; les capçaleres anònimes no tenen
+persona. Els 864 documents (<code>resolucio == "document"</code>:
+decrets, dictàmens, esmenes, votacions) s’han separat amb regles
+automàtiques i una revisió parcial: en poden quedar dins d’alguna
+intervenció. Una intervenció partida per un document són dues files.</p>
 <p><strong>Atribucions dubtoses.</strong>
-<code>assignacio_dubtosa</code> marca 304 intervencions: 201 lectures
-del secretari, 102 intervencions anònimes de «la Majoria» (una coalició
+<code>assignacio_dubtosa</code> marca 328 intervencions: 201 lectures
+del secretari, 126 intervencions anònimes de «la Majoria» (una coalició
 encapçalada per ERC, assignada a ERC) i una capçalera sense resoldre.
 Amb <code>include_doubtful = FALSE</code> queden fora.</p>
 <p><strong>Govern i oposició.</strong> <code>es_govern</code> és
@@ -160,14 +167,16 @@ Amb <code>include_doubtful = FALSE</code> queden fora.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">es_govern</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; FALSE  TRUE  &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 12527 19056   473</span></span></code></pre></div>
+<span><span class="co">#&gt; 12622 19480   506</span></span></code></pre></div>
 <p><strong>Cobertura desigual.</strong> El 1933 té moltes més
 intervencions que qualsevol altre any, i el 1937 i el 1938 gairebé no hi
 ha sessions. Per comparar períodes, feu servir taxes
 (<code><a href="../../reference/parl_trend.html">parl_trend()</a></code>) en lloc de recomptes bruts.</p>
 <p><strong>OCR.</strong> El text surt d’un OCR. Les cerques ignoren
 accents i majúscules per defecte, però hi queden grafies de l’època (per
-exemple, <em>Tarradelles</em>) i errors d’OCR residuals.</p>
+exemple, <em>Tarradelles</em>) i errors d’OCR residuals. Abans de citar
+un fragment, comproveu-lo al PDF del <em>Diari</em>. Les xifres i les
+taules no s’han revisat.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

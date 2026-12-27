@@ -47,7 +47,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="parlcat2rep-development-version">parlcat2Rep (development version)<a class="anchor" aria-label="anchor" href="#parlcat2rep-development-version"></a></h2>
-<ul><li>First working version, for dataset <em>Voices of the Republic</em> v1.0.</li>
+<ul><li>New revision of the corpus (<code>corpus5.4</code>), with corrected text and segmentation: 33,329 speeches and 3,919,226 words. Turns that were inside the speech of another person are now separate, so <code>ordre</code> and some speakers change. The annexes of the <em>Diari</em> are no longer part of the speeches. Run <code><a href="../reference/parl_download.html">parl_download()</a></code> again to get the new text.</li>
+<li>The 864 documents read or printed during the sessions are separate rows (<code>resolucio == "document"</code>), without person or party. <code><a href="../reference/parl_speeches.html">parl_speeches()</a></code> drops them by default (<code>spoken_only = TRUE</code>), and <code><a href="../reference/parl_sessions.html">parl_sessions()</a></code> and <code><a href="../reference/parl_metadata.html">parl_metadata()</a></code> count them in <code>n_documents</code>.</li>
+<li>
+<code><a href="../reference/parl_metadata.html">parl_metadata()</a></code> reports the text revision (<code>text_revision</code>).</li>
+<li>First working version, for dataset <em>Voices of the Republic</em> v1.0.</li>
 <li>Speech metadata and reference tables bundled with the package; the text of the speeches (about 6 MB) is downloaded once with <code><a href="../reference/parl_download.html">parl_download()</a></code>.</li>
 <li>Filtering by year, dates, person, party on the date, session, office and government/opposition (<code><a href="../reference/parl_speeches.html">parl_speeches()</a></code>).</li>
 <li>Text search, keyword in context and trends (<code><a href="../reference/parl_search.html">parl_search()</a></code>, <code><a href="../reference/parl_kwic.html">parl_kwic()</a></code>, <code><a href="../reference/parl_trend.html">parl_trend()</a></code>, <code><a href="../reference/parl_plot_trend.html">parl_plot_trend()</a></code>), and conversion to ‘quanteda’ and ‘tidytext’.</li>
