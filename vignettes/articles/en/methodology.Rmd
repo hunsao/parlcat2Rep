@@ -10,11 +10,12 @@ library(parlcat2Rep)
 ## How the corpus was built
 
 1. **Text.** The 260 PDF files of the *Diari de Sessions* (5,868 pages) were
-   transcribed with a vision-language OCR model (OvisOCR2) and known errors
-   were cleaned.
+   transcribed with a vision-language OCR model (OvisOCR2). The text was
+   then corrected automatically, with 48,341 corrections.
 2. **Speeches.** Each speaker heading opens a new speech. Headings may carry a
    name ("El Sr. LLUHÍ:"), an office ("El Sr. CONSELLER DE CULTURA:") or be
-   anonymous ("Un Sr. DIPUTAT:").
+   anonymous ("Un Sr. DIPUTAT:"). Documents read or printed during the session
+   are separate rows, and the annexes of the *Diari* are not included.
 3. **Speaker.** Rules applied in order: anonymous headings get no person;
    "El Sr. PRESIDENT:" is whoever chaired the session at that moment; readings
    by the secretary get no person; offices are resolved to their holder on
@@ -55,12 +56,15 @@ round(100 * mean(d$resolucio == "presidencia_sessio"), 1)
 
 Use `include_chair = FALSE` for analyses of what people say.
 
-**Readings by the secretary and anonymous headings.** They are excluded by
+**Readings by the secretary, documents and anonymous headings.** They are excluded by
 default (`spoken_only = TRUE`). Readings are documents read aloud, not speeches
-of the secretary; anonymous headings have no person.
+of the secretary; anonymous headings have no person. The 864 documents
+(`resolucio == "document"`: decrees, reports, amendments, roll calls) were
+separated with automatic rules and a partial review, so some may remain inside
+a speech. A speech interrupted by a document is two rows.
 
-**Doubtful attributions.** `assignacio_dubtosa` flags 304 speeches: 201
-readings by the secretary, 102 anonymous speeches of "la Majoria" (a coalition
+**Doubtful attributions.** `assignacio_dubtosa` flags 328 speeches: 201
+readings by the secretary, 126 anonymous speeches of "la Majoria" (a coalition
 led by ERC, assigned to ERC) and one unresolved heading. Use
 `include_doubtful = FALSE` to leave them out.
 
@@ -78,3 +82,5 @@ than raw counts when comparing periods.
 
 **OCR.** The text comes from OCR. Searches ignore accents and case by default,
 but period spellings (e.g. *Tarradelles*) and residual OCR errors remain.
+Before quoting a passage, check it against the PDF of the *Diari*. Figures and
+tables have not been checked.

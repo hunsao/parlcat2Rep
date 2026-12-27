@@ -29,7 +29,8 @@
 #'   column of [parl_offices()] (e.g. `"Conseller de Cultura"`), which match
 #'   all their heading variants.
 #' @param spoken_only Logical. If `TRUE` (default), drop readings by the
-#'   secretary and anonymous headings, which are not speeches by a person.
+#'   secretary, anonymous headings and documents read or printed during the
+#'   session (`resolucio == "document"`), which are not speeches by a person.
 #' @param include_chair Logical. If `FALSE`, drop speeches delivered while
 #'   chairing the session (`resolucio == "presidencia_sessio"`).
 #' @param include_doubtful Logical. If `FALSE`, drop speeches flagged in
@@ -81,7 +82,7 @@ parl_speeches <- function(year = NULL, from = NULL, to = NULL, person = NULL,
       keep <- keep & d$carrec %in% parl_office_headings(office)
     }
   }
-  if (spoken_only) keep <- keep & !d$resolucio %in% c("secretari_lectura", "anonim")
+  if (spoken_only) keep <- keep & !d$resolucio %in% c("secretari_lectura", "anonim", "document")
   if (!include_chair) keep <- keep & d$resolucio != "presidencia_sessio"
   if (!include_doubtful) keep <- keep & !d$assignacio_dubtosa
 
@@ -92,8 +93,9 @@ parl_speeches <- function(year = NULL, from = NULL, to = NULL, person = NULL,
 
 #' Sessions
 #'
-#' One row per session, with its date, number of speeches and words, and the
-#' person who opened the chair.
+#' One row per session, with its date, number of speeches and words, number of
+#' documents read or printed during the session (not included in the speeches
+#' or words), and the person who opened the chair.
 #'
 #' @return A tibble.
 #' @export
@@ -101,18 +103,20 @@ parl_speeches <- function(year = NULL, from = NULL, to = NULL, person = NULL,
 #' parl_sessions()
 parl_sessions <- function() {
   d <- parl_meta
+  doc <- d$resolucio == "document"
   s <- split(seq_len(nrow(d)), d$sessio)
   first_chair <- parl_ref$chairs[parl_ref$chairs$ordre_des_de == 0, ]
   out <- data.frame(
     sessio = names(s),
     data = as.Date(vapply(s, function(i) as.character(d$data[i[1]]), character(1))),
-    n_intervencions = lengths(s),
-    paraules = vapply(s, function(i) sum(d$paraules[i]), numeric(1)),
+    n_intervencions = vapply(s, function(i) sum(!doc[i]), integer(1)),
+    paraules = vapply(s, function(i) sum(d$paraules[i][!doc[i]]), numeric(1)),
+    n_documents = vapply(s, function(i) sum(doc[i]), integer(1)),
     row.names = NULL
   )
   out$any <- as.integer(format(out$data, "%Y"))
   out$presidencia <- first_chair$nom_sencer[match(out$sessio, first_chair$sessio)]
-  tibble::as_tibble(out[order(out$data, out$sessio), c("sessio", "data", "any", "n_intervencions", "paraules", "presidencia")])
+  tibble::as_tibble(out[order(out$data, out$sessio), c("sessio", "data", "any", "n_intervencions", "paraules", "n_documents", "presidencia")])
 }
 
 #' Speakers

@@ -36,7 +36,7 @@ parl_download(quiet = TRUE)
 | `session` | identificadors de sessió | totes |
 | `side` | `"all"`, `"government"`, `"opposition"` | `"all"` |
 | `office` | `TRUE`, `FALSE`, capçaleres o etiquetes de `parl_offices()` | sense filtre |
-| `spoken_only` | treu les lectures del secretari i les capçaleres anònimes | `TRUE` |
+| `spoken_only` | treu les lectures del secretari, els documents i les capçaleres anònimes | `TRUE` |
 | `include_chair` | manté les intervencions fetes presidint la sessió | `TRUE` |
 | `include_doubtful` | manté les intervencions marcades a `assignacio_dubtosa` | `TRUE` |
 | `text` | inclou la columna `text` | `TRUE` |
@@ -59,8 +59,8 @@ Els noms de les columnes són en català, com al dataset publicat i al codebook.
 | `carrec` | Càrrec amb què parla. |
 | `party` | Partit de la candidatura del 1932 (no canvia mai). |
 | `party_data` | **Partit a la data de la intervenció**: és el que cal fer servir. |
-| `resolucio` | Com s'ha identificat la persona. |
-| `assignacio_dubtosa` | Atribució amb una limitació coneguda (304 intervencions). |
+| `resolucio` | Com s'ha identificat la persona (`document`: text llegit o imprès, sense persona). |
+| `assignacio_dubtosa` | Atribució amb una limitació coneguda (328 intervencions). |
 | `n_car`, `te_taula`, `text` | Llargada, si porta una taula, text. |
 | `paraules`, `mes` | *Afegides pel paquet*: paraules i mes. |
 | `govern`, `es_govern` | *Afegides*: govern en aquella data i si `party_data` en formava part. |

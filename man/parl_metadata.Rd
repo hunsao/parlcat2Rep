@@ -7,11 +7,12 @@
 parl_metadata()
 }
 \value{
-A named list: dataset version, coverage, key figures, whether the
+A named list: dataset version, text revision, coverage, key figures, whether the
 text has been downloaded, cache location and source URL.
 }
 \description{
-Dataset and package metadata
+Speeches and words do not include the documents read or printed during the
+sessions, which are counted in \code{n_documents}.
 }
 \examples{
 parl_metadata()

@@ -44,7 +44,8 @@ column of \code{\link[=parl_offices]{parl_offices()}} (e.g. \code{"Conseller de 
 all their heading variants.}
 
 \item{spoken_only}{Logical. If \code{TRUE} (default), drop readings by the
-secretary and anonymous headings, which are not speeches by a person.}
+secretary, anonymous headings and documents read or printed during the
+session (\code{resolucio == "document"}), which are not speeches by a person.}
 
 \item{include_chair}{Logical. If \code{FALSE}, drop speeches delivered while
 chairing the session (\code{resolucio == "presidencia_sessio"}).}

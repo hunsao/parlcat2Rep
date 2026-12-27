@@ -1,17 +1,23 @@
 #' Dataset and package metadata
 #'
-#' @return A named list: dataset version, coverage, key figures, whether the
+#' Speeches and words do not include the documents read or printed during the
+#' sessions, which are counted in `n_documents`.
+#'
+#' @return A named list: dataset version, text revision, coverage, key figures, whether the
 #'   text has been downloaded, cache location and source URL.
 #' @export
 #' @examples
 #' parl_metadata()
 parl_metadata <- function() {
-  d <- parl_meta
+  doc <- parl_meta$resolucio == "document"
+  d <- parl_meta[!doc, ]
   list(
     package          = "parlcat2Rep",
     dataset          = "Voices of the Republic: A Speech Corpus of the Parliament of Catalonia (1932-1938)",
     dataset_version  = parl_text_info$version,
+    text_revision    = parl_text_info$revision,
     n_speeches       = nrow(d),
+    n_documents      = sum(doc),
     n_sessions       = length(unique(d$sessio)),
     n_words          = sum(d$paraules),
     n_persons        = length(unique(stats::na.omit(d$nom_sencer))),

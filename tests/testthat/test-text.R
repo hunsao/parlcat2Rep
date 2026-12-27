@@ -50,6 +50,12 @@ test_that("conversions keep metadata", {
   expect_true(all(c("word", "nom_sencer") %in% names(tk)))
 })
 
+test_that("the text revision is part of the asset name", {
+  info <- parl_metadata()
+  expect_equal(info$text_revision, "corpus5.4")
+  expect_match(info$text_url, "data-v1.0-corpus5.4/parl_text_v1.0-corpus5.4.rds", fixed = TRUE)
+})
+
 test_that("download checks the checksum", {
   withr::local_envvar(PARLCAT2REP_CACHE = withr::local_tempdir())
   bad <- withr::local_tempfile(fileext = ".rds")

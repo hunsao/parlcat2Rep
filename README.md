@@ -7,7 +7,8 @@
 of the Parliament of Catalonia during the Spanish Second Republic, from its
 constitution in December 1932 to its last session in October 1938:
 
-- **32,666 speeches** in **259 sessions**, **4.57 million words**;
+- **33,329 speeches** in **259 sessions**, **3.92 million words**, plus 864
+  documents read or printed during the sessions, kept apart;
 - for every speech, the person who delivers it, their **party on the date**
   and the **office** they hold;
 - the reference tables used to build these assignments (MPs, parties,
@@ -15,7 +16,9 @@ constitution in December 1932 to its last session in October 1938:
 
 The text comes from the *Diari de Sessions del Parlament de Catalunya*,
 published by the [Parliament of Catalonia](https://www.parlament.cat/web/documentacio/recursos-documentals/diari-republica/index.html),
-transcribed with OCR and split into speeches.
+transcribed with OCR, corrected automatically and split into speeches. The
+text still contains errors: check a passage against the PDF before quoting it,
+and do not use figures or tables without the PDF.
 
 ## Installation
 
@@ -65,7 +68,8 @@ toks <- parl_tidy(parl_speeches(year = 1938))        # tidytext
 Before counting, read the warnings in the methodology article: use
 `party_data` (party on the date), not `party` (1932 ticket); decide whether to
 include the speeches made while chairing the session; and remember that
-readings by the secretary and anonymous headings are excluded by default.
+readings by the secretary, documents and anonymous headings are excluded by
+default.
 
 ## Problems and suggestions
 

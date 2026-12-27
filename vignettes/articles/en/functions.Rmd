@@ -36,7 +36,7 @@ parl_download(quiet = TRUE)
 | `session` | session identifiers | all |
 | `side` | `"all"`, `"government"`, `"opposition"` | `"all"` |
 | `office` | `TRUE`, `FALSE`, headings or labels from `parl_offices()` | no filter |
-| `spoken_only` | drop readings by the secretary and anonymous headings | `TRUE` |
+| `spoken_only` | drop readings by the secretary, documents and anonymous headings | `TRUE` |
 | `include_chair` | keep speeches made while chairing the session | `TRUE` |
 | `include_doubtful` | keep speeches flagged in `assignacio_dubtosa` | `TRUE` |
 | `text` | include the `text` column | `TRUE` |
@@ -60,7 +60,7 @@ Column names are in Catalan, as in the published dataset and its codebook.
 | `party` | Party of the 1932 ticket (never changes). |
 | `party_data` | **Party on the date of the speech**: use this one. |
 | `resolucio` | How the person was identified. |
-| `assignacio_dubtosa` | Attribution with a known limitation (304 speeches). |
+| `assignacio_dubtosa` | Attribution with a known limitation (328 speeches). |
 | `n_car`, `te_taula`, `text` | Length, presence of a table, text. |
 | `paraules`, `mes` | *Added by the package*: words and month. |
 | `govern`, `es_govern` | *Added*: government in office and whether `party_data` was in it. |

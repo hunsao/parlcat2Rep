@@ -1,13 +1,30 @@
 test_that("key figures match the codebook", {
   all <- parl_speeches(spoken_only = FALSE, text = FALSE)
-  expect_equal(nrow(all), 32666)
-  expect_equal(sum(all$assignacio_dubtosa), 304)
+  expect_equal(nrow(all), 34193)
+  expect_equal(sum(all$resolucio == "document"), 864)
+  expect_equal(sum(all$assignacio_dubtosa), 328)
   expect_equal(sum(all$resolucio == "secretari_lectura"), 201)
-  expect_equal(sum(all$paraules), 4568105)
+  expect_equal(sum(all$paraules), 4249680)
+  expect_equal(sum(all$paraules[all$resolucio == "document"]), 330454)
   expect_equal(length(unique(all$sessio)), 259)
   expect_equal(nrow(parl_persons()), 89)
   expect_equal(nrow(parl_mps()), 83)
   expect_equal(nrow(parl_sessions()), 259)
+})
+
+test_that("documents are not counted as speeches", {
+  m <- parl_metadata()
+  expect_equal(m$n_speeches, 33329)
+  expect_equal(m$n_words, 3919226)
+  expect_equal(m$n_documents, 864)
+  s <- parl_sessions()
+  expect_equal(sum(s$n_intervencions), 33329)
+  expect_equal(sum(s$paraules), 3919226)
+  expect_equal(sum(s$n_documents), 864)
+  p <- parl_persons()
+  d <- parl_speeches(spoken_only = FALSE, text = FALSE)
+  expect_equal(p$n_intervencions, as.integer(table(d$nom_sencer)[p$nom_sencer]))
+  expect_true(all(is.na(d$party_data[d$resolucio == "document"])))
 })
 
 test_that("filters work", {
@@ -19,7 +36,7 @@ test_that("filters work", {
   expect_true(all(per$data >= as.Date("1936-03-01") & per$data <= as.Date("1936-07-31")))
 
   spoken <- parl_speeches(text = FALSE)
-  expect_false(any(spoken$resolucio %in% c("secretari_lectura", "anonim")))
+  expect_false(any(spoken$resolucio %in% c("secretari_lectura", "anonim", "document")))
 
   nochair <- parl_speeches(include_chair = FALSE, include_doubtful = FALSE, text = FALSE)
   expect_false(any(nochair$resolucio == "presidencia_sessio"))

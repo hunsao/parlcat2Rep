@@ -10,8 +10,9 @@ parl_sessions()
 A tibble.
 }
 \description{
-One row per session, with its date, number of speeches and words, and the
-person who opened the chair.
+One row per session, with its date, number of speeches and words, number of
+documents read or printed during the session (not included in the speeches
+or words), and the person who opened the chair.
 }
 \examples{
 parl_sessions()

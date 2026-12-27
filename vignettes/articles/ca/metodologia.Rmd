@@ -10,11 +10,12 @@ library(parlcat2Rep)
 ## Com s'ha construït el corpus
 
 1. **Text.** Els 260 PDF del *Diari de Sessions* (5.868 pàgines) s'han passat
-   per OCR amb un model de visió-llenguatge (OvisOCR2) i se n'han netejat els
-   errors coneguts.
+   per OCR amb un model de visió-llenguatge (OvisOCR2). Després el text s'ha
+   corregit automàticament, amb 48.341 correccions.
 2. **Intervencions.** Cada capçalera d'orador obre una intervenció nova. Hi ha
    capçaleres amb nom («El Sr. LLUHÍ:»), amb càrrec («El Sr. CONSELLER DE
-   CULTURA:») i anònimes («Un Sr. DIPUTAT:»).
+   CULTURA:») i anònimes («Un Sr. DIPUTAT:»). Els documents llegits o impresos
+   durant la sessió són files a part, i els annexos del *Diari* no hi són.
 3. **Persona.** Regles, en aquest ordre: les capçaleres anònimes no tenen
    persona; «El Sr. PRESIDENT:» és qui presidia la sessió en aquell moment; les
    lectures del secretari no tenen persona; els càrrecs es resolen amb el
@@ -55,12 +56,16 @@ round(100 * mean(d$resolucio == "presidencia_sessio"), 1)
 
 Per analitzar què diu la gent, feu servir `include_chair = FALSE`.
 
-**Lectures del secretari i capçaleres anònimes.** Queden fora per defecte
+**Lectures del secretari, documents i capçaleres anònimes.** Queden fora per defecte
 (`spoken_only = TRUE`). Les lectures són documents llegits en veu alta, no
-discursos del secretari; les capçaleres anònimes no tenen persona.
+discursos del secretari; les capçaleres anònimes no tenen persona. Els
+864 documents (`resolucio == "document"`: decrets, dictàmens, esmenes,
+votacions) s'han separat amb regles automàtiques i una revisió parcial: en
+poden quedar dins d'alguna intervenció. Una intervenció partida per un document
+són dues files.
 
-**Atribucions dubtoses.** `assignacio_dubtosa` marca 304 intervencions: 201
-lectures del secretari, 102 intervencions anònimes de «la Majoria» (una
+**Atribucions dubtoses.** `assignacio_dubtosa` marca 328 intervencions: 201
+lectures del secretari, 126 intervencions anònimes de «la Majoria» (una
 coalició encapçalada per ERC, assignada a ERC) i una capçalera sense resoldre.
 Amb `include_doubtful = FALSE` queden fora.
 
@@ -78,4 +83,5 @@ feu servir taxes (`parl_trend()`) en lloc de recomptes bruts.
 
 **OCR.** El text surt d'un OCR. Les cerques ignoren accents i majúscules per
 defecte, però hi queden grafies de l'època (per exemple, *Tarradelles*) i errors
-d'OCR residuals.
+d'OCR residuals. Abans de citar un fragment, comproveu-lo al PDF del *Diari*. Les
+xifres i les taules no s'han revisat.

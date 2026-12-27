@@ -1,14 +1,18 @@
 # Builds the internal data of parlcat2Rep from the published release.
 #
-# Input:  the release folder VOICES_REPUBLIC_1932_1938_v1.0 (set RELEASE below).
+# Input:  the release folder. By default, `dataset/` next to this package; set the
+#         environment variable VOICES_REPUBLIC_RELEASE to use another one.
 # Output: R/sysdata.rda                 speech metadata (no text) + reference tables
 #         inst/extdata/parl_text_sample.rds   small text sample for examples/tests
-#         data-raw/out/parl_text_<v>.rds      full text asset, to publish as a release asset
+#         data-raw/out/parl_text_<v>-<rev>.rds   full text asset, to publish as a release asset
 #
 # Run from the package root: source("data-raw/build.R")
 
-RELEASE <- "C:/Users/David/Desktop/UPF/ALTRES_RODON/ENTREGAS/VOICES_REPUBLIC_1932_1938_v1.0"
+RELEASE <- Sys.getenv("VOICES_REPUBLIC_RELEASE", "../dataset")
 DATASET_VERSION <- "1.0"
+# Revision of the speech text. It goes into the asset name so that a corrected
+# text never collides with a previously published or cached file.
+TEXT_REVISION <- "corpus5.4"
 SAMPLE_SESSION <- "DSPC_1933-03-07_Sessio_023"
 
 read_release <- function(...) {
@@ -24,7 +28,8 @@ read_release <- function(...) {
 
 # --- speeches -----------------------------------------------------------------
 sp <- read_release("INTERVENCIONS", "intervencions_1932_1938.csv")
-stopifnot(nrow(sp) == 32666L, !anyDuplicated(sp[c("sessio", "ordre")]))
+stopifnot(nrow(sp) == 34193L, sum(sp$resolucio == "document") == 864L,
+          all(is.na(sp$nom_sencer[sp$resolucio == "document"])), !anyDuplicated(sp[c("sessio", "ordre")]))
 sp$data <- as.Date(sp$data)
 sp$text[is.na(sp$text)] <- ""
 sp$paraules <- stringi::stri_count_regex(sp$text, "\\S+")
@@ -85,14 +90,15 @@ parl_meta <- sp[setdiff(names(sp), "text")]
 text <- sp[c("sessio", "ordre", "text")]
 
 dir.create("data-raw/out", showWarnings = FALSE)
-text_file <- file.path("data-raw/out", sprintf("parl_text_v%s.rds", DATASET_VERSION))
+text_file <- file.path("data-raw/out", sprintf("parl_text_v%s-%s.rds", DATASET_VERSION, TEXT_REVISION))
 saveRDS(text, text_file, compress = "xz")
 
 parl_text_info <- list(
   version = DATASET_VERSION,
+  revision = TEXT_REVISION,
   file    = basename(text_file),
-  url     = sprintf("https://github.com/hunsao/parlcat2Rep/releases/download/data-v%s/%s",
-                    DATASET_VERSION, basename(text_file)),
+  url     = sprintf("https://github.com/hunsao/parlcat2Rep/releases/download/data-v%s-%s/%s",
+                    DATASET_VERSION, TEXT_REVISION, basename(text_file)),
   sha256  = unname(cli::hash_file_sha256(text_file)),
   n       = nrow(text)
 )
